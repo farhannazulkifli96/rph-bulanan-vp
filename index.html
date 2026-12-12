@@ -877,6 +877,28 @@
             }
         }
 
+        function selectLoginRole(role) {
+            selectedLoginRoleType = role;
+            const btnGuru = document.getElementById('role-btn-guru');
+            const btnLeader = document.getElementById('role-btn-leader');
+            const guruFields = document.getElementById('login-guru-fields');
+            const leaderFields = document.getElementById('login-leader-fields');
+            const errEl = document.getElementById('login-error');
+            if (errEl) errEl.classList.add('hidden');
+
+            if (role === 'LEADER') {
+                btnLeader.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 text-white shadow-sm transition flex items-center justify-center gap-1.5';
+                btnGuru.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-white transition flex items-center justify-center gap-1.5';
+                guruFields.classList.add('hidden');
+                leaderFields.classList.remove('hidden');
+            } else {
+                btnGuru.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-purple-700 text-white shadow-sm transition flex items-center justify-center gap-1.5';
+                btnLeader.className = 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-white transition flex items-center justify-center gap-1.5';
+                leaderFields.classList.add('hidden');
+                guruFields.classList.remove('hidden');
+            }
+        }
+
         function handleLogin() {
             const pwd = document.getElementById('login-password').value.trim();
             const errEl = document.getElementById('login-error');
